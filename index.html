@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yugesh Man Shrestha | Portfolio</title>
+  <style>
+    :root { --bg:#fafaf8; --text:#1b1d21; --muted:#5d6470; --card:#ffffff; --line:#e3e3de; --accent:#1f5fbf; }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg:#101216; --text:#e8e9ec; --muted:#9aa1ad; --card:#181b21; --line:#2a2e36; --accent:#7fb0ff; }
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--text); font-family:system-ui, -apple-system, "Segoe UI", sans-serif; line-height:1.6; }
+    main { max-width:760px; margin:0 auto; padding:64px 20px; }
+    h1 { font-size:2.2rem; line-height:1.2; }
+    h2 { font-size:1.3rem; margin:48px 0 16px; }
+    p { color:var(--muted); }
+    a { color:var(--accent); }
+    .intro p { margin-top:12px; }
+    .intro a { display:inline-block; margin-top:16px; }
+    .projects { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:16px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:20px; }
+    .card h3 { font-size:1.05rem; margin-bottom:6px; }
+    .card small { display:block; margin:10px 0; color:var(--muted); }
+    footer { margin-top:56px; border-top:1px solid var(--line); padding-top:16px; font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro">
+      <h1>Yugesh Man Shrestha</h1>
+      <p>BE Information Technology student at Nepal College of Information Technology, Pokhara University. I work on backend and database development.</p>
+      <a href="https://github.com/DragonSlayer-123">GitHub: DragonSlayer-123</a>
+    </section>
+
+    <h2>Skills</h2>
+    <p>Backend development, databases, Python</p>
+
+    <h2>Projects</h2>
+    <div class="projects">
+      <!-- To add a project: copy one <article> block and change the text and link -->
+      <article class="card">
+        <h3>Farm-to-Market Consignment &amp; Driver Tracking System</h3>
+        <p>A system for tracking farm produce consignments and the drivers who carry them.</p>
+        <small>College minor project (team)</small>
+        <a href="https://github.com/DragonSlayer-123">View code</a>
+      </article>
+
+      <article class="card">
+        <h3>Port Scanner</h3>
+        <p>A tool that checks which network ports are open on a host.</p>
+        <small>Python</small>
+        <a href="https://github.com/DragonSlayer-123">View code</a>
+      </article>
+
+      <article class="card">
+        <h3>Your Devpost project</h3>
+        <p>One or two lines on the problem it solves and what you built.</p>
+        <small>Tools you used</small>
+        <a href="https://devpost.com">View on Devpost</a>
+      </article>
+    </div>
+
+    <footer><p>&copy; 2026 Yugesh Man Shrestha</p></footer>
+  </main>
+</body>
+</html>
