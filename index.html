@@ -1,381 +1,142 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yugesh Man Shrestha | Backend and database developer</title>
-  <meta name="description" content="Portfolio of Yugesh Man Shrestha, an IT engineering student in Nepal who builds backends and databases, and is learning cybersecurity and AI.">
-  <meta name="theme-color" content="#EDF0F6">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 3l20 13L6 29z' fill='%23C8102E'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --paper: #EDF0F6;
-      --ink: #0A1A3C;
-      --crimson: #C8102E;
-      --slate: #4B5B7C;
-      --line: #C3CCDF;
-      --panel: #0A1A3C;
-      --panel-hover: #15306B;
-      --mist: #C9D5EE;
-      --glow: #FF7088;
-      --display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-      --chamfer: 28px;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-    * { margin: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--paper);
-      color: var(--ink);
-      font-family: var(--display);
-      font-size: 1.125rem;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    ul { list-style: none; padding: 0; }
-    a { color: inherit; }
-    :focus-visible { outline: 3px solid var(--crimson); outline-offset: 3px; }
-
-    .wrap {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding-inline: clamp(20px, 5vw, 56px);
-    }
-
-    /* ---------- Hero ---------- */
-    .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-      gap: clamp(32px, 6vw, 88px);
-      align-items: end;
-      padding-block: clamp(48px, 9vw, 112px) clamp(56px, 8vw, 104px);
-    }
-    h1 {
-      font-size: clamp(3.4rem, 10.5vw, 8.6rem);
-      font-weight: 800;
-      font-stretch: 78%;
-      line-height: 0.88;
-      letter-spacing: -0.035em;
-    }
-    h1 span { display: block; }
-    .hero-bio {
-      margin-top: clamp(24px, 3vw, 40px);
-      max-width: 34em;
-      font-size: 1.25rem;
-      color: var(--slate);
-    }
-    .hero-bio strong { color: var(--ink); font-weight: 600; }
-
-    /* The scan panel is both the hero's showpiece and the page navigation */
-    .scan {
-      background: var(--panel);
-      color: var(--mist);
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      line-height: 1.7;
-      padding: 32px 30px 30px;
-      clip-path: polygon(
-        0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
-        100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer))
-      );
-    }
-    .scan p { margin: 0; }
-    .scan .cmd { color: #fff; }
-    .scan .cmd::before { content: "$ "; color: var(--glow); }
-    .scan .dim { color: #8FA2C8; }
-    .scan ul { margin: 14px 0; }
-    .scan li.cols, .scan a {
-      display: grid;
-      grid-template-columns: 6.5em 5em 1fr;
-      gap: 12px;
-      padding: 6px 12px;
-      margin-inline: -12px;
-    }
-    .scan li.cols { color: #8FA2C8; }
-    .scan a {
-      color: var(--mist);
-      text-decoration: none;
-    }
-    .scan a:hover, .scan a:focus-visible {
-      background: var(--panel-hover);
-      color: #fff;
-      box-shadow: inset 3px 0 0 var(--glow);
-      outline: none;
-    }
-    .scan a:focus-visible { outline: 2px solid var(--glow); outline-offset: -2px; }
-    .scan .open { color: var(--glow); font-weight: 600; }
-
-    /* One orchestrated moment: the scan prints line by line on load */
-    .step { opacity: 0; animation: appear 0.01s linear forwards; animation-delay: var(--d, 0s); }
-    @keyframes appear { to { opacity: 1; } }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .step { opacity: 1; animation: none; }
-    }
-
-    /* ---------- Sections ---------- */
-    section { border-top: 2px solid var(--ink); }
-    .section-grid {
-      display: grid;
-      grid-template-columns: minmax(150px, 1fr) 3.2fr;
-      gap: clamp(24px, 5vw, 72px);
-      padding-block: clamp(40px, 6vw, 72px);
-    }
-    h2 {
-      font-size: clamp(1.9rem, 3.6vw, 2.8rem);
-      font-weight: 700;
-      font-stretch: 85%;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
-    }
-    h3 {
-      font-size: 1.45rem;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      line-height: 1.2;
-    }
-
-    /* ---------- Projects ---------- */
-    .proj {
-      display: grid;
-      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) auto;
-      gap: 12px clamp(20px, 3vw, 40px);
-      padding: 26px 0;
-      border-bottom: 1px solid var(--line);
-      align-items: start;
-    }
-    .proj:first-child { padding-top: 0; }
-    .proj:last-child { border-bottom: 0; padding-bottom: 0; }
-    .proj p { color: var(--slate); margin-top: 8px; max-width: 38em; }
-    .proj-stack { color: var(--ink); font-size: 1rem; line-height: 1.6; margin-top: 4px; }
-    .proj-meta { display: flex; flex-direction: column; gap: 8px; min-width: 9.5em; }
-    .status {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 600;
-      font-size: 1rem;
-    }
-    .status::before {
-      content: "";
-      width: 11px;
-      height: 11px;
-      background: var(--crimson);
-      clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);
-    }
-    .status.building::before {
-      background: transparent;
-      box-shadow: inset 0 0 0 2px var(--slate);
-      clip-path: none;
-      border-radius: 2px;
-    }
-    .link {
-      text-decoration: underline;
-      text-decoration-color: var(--crimson);
-      text-decoration-thickness: 2px;
-      text-underline-offset: 5px;
-      font-weight: 500;
-      width: fit-content;
-    }
-    .link:hover { color: var(--crimson); }
-
-    /* ---------- Skills ---------- */
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 36px clamp(24px, 4vw, 56px);
-    }
-    .skills h3 { font-size: 1.15rem; margin-bottom: 10px; }
-    .skills li { padding: 5px 0; border-bottom: 1px solid var(--line); }
-    .skills li:last-child { border-bottom: 0; }
-
-    /* ---------- Contact ---------- */
-    .contact-line { max-width: 30em; color: var(--slate); }
-    .contact-link {
-      display: inline-block;
-      margin-top: 14px;
-      font-size: clamp(1.5rem, 4.2vw, 3rem);
-      font-weight: 700;
-      font-stretch: 85%;
-      letter-spacing: -0.025em;
-      text-decoration: underline;
-      text-decoration-color: var(--crimson);
-      text-decoration-thickness: 4px;
-      text-underline-offset: 8px;
-      overflow-wrap: anywhere;
-    }
-    .contact-link:hover { color: var(--crimson); }
-
-    footer { border-top: 2px solid var(--ink); }
-    footer p {
-      padding-block: 26px 40px;
-      font-size: 0.95rem;
-      color: var(--slate);
-    }
-
-    /* ---------- Small screens ---------- */
-    @media (max-width: 900px) {
-      .hero { grid-template-columns: 1fr; align-items: start; }
-      .section-grid { grid-template-columns: 1fr; gap: 24px; }
-    }
-    @media (max-width: 680px) {
-      body { font-size: 1.05rem; }
-      .proj { grid-template-columns: 1fr; }
-      .proj-meta { flex-direction: row; align-items: center; gap: 24px; }
-      .skills { grid-template-columns: 1fr; }
-      .scan { font-size: 0.85rem; padding: 26px 20px 24px; }
-      .scan li.cols, .scan a { grid-template-columns: 5.5em 4em 1fr; gap: 8px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yugesh Man Shrestha — Backend &amp; Database Developer</title>
+<meta name="claude:search" content="Personal portfolio of Yugesh Man Shrestha, a backend and database developer and IT engineering student from Nepal. Browse projects, a stack overview, a timeline and a contact form. Styled like a terminal and database console with a dark and light theme.">
+<meta name="description" content="Portfolio of Yugesh Man Shrestha — backend and database developer from Nepal.">
+<style>
+:root{--bg:#0d1110;--panel:#141a18;--line:#243029;--tx:#e6efe9;--mut:#8fa399;--ac:#4ade80;--ac2:#f5b84b;--r:14px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6f8f5;--panel:#fff;--line:#d9e2db;--tx:#14201a;--mut:#58695f;--ac:#14804a;--ac2:#a86a00}}
+:root[data-theme="light"]{--bg:#f6f8f5;--panel:#fff;--line:#d9e2db;--tx:#14201a;--mut:#58695f;--ac:#14804a;--ac2:#a86a00}
+:root[data-theme="dark"]{color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+.mono,code,.tag,time{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-weight:700;color:var(--tx);text-decoration:none}.brand b{color:var(--ac)}
+.links{display:flex;gap:18px;overflow-x:auto}.links a{color:var(--mut);text-decoration:none;font-size:14px;white-space:nowrap}.links a:hover{color:var(--ac)}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--tx);padding:10px 16px;border-radius:999px;text-decoration:none;display:inline-block;font-size:15px}
+.btn.p{background:var(--ac);color:#06210f;border-color:var(--ac);font-weight:600}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.1;margin:14px 0;letter-spacing:-.02em}h1 em{color:var(--ac);font-style:normal}
+h2{font-size:clamp(26px,4vw,38px);margin:0 0 8px}.sub{color:var(--mut);max-width:620px;margin:0 0 32px}
+.term{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.bar{padding:10px 14px;border-bottom:1px solid var(--line);color:var(--mut);font-size:13px;display:flex;gap:6px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.term pre{margin:0;padding:18px;font-size:14px;line-height:1.7;overflow-x:auto;white-space:pre-wrap}
+.k{color:var(--ac2)}.s{color:var(--ac)}.c{color:var(--mut)}
+.cur{display:inline-block;width:8px;height:1em;background:var(--ac);vertical-align:-2px;animation:b 1s steps(2) infinite}@keyframes b{50%{opacity:0}}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center;min-height:78vh}
+.tag{font-size:13px;color:var(--ac);border:1px solid var(--line);padding:4px 12px;border-radius:999px;display:inline-block}
+.lede{color:var(--mut);font-size:18px;max-width:560px}.act{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:22px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--ac)}
+.card h3{margin:6px 0}.card p{color:var(--mut);margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips span{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--mut)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.filters .btn.on{border-color:var(--ac);color:var(--ac)}
+.stack{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:15px}.row span:last-child{color:var(--mut);font-size:13px}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}.tl .card{margin-bottom:16px;position:relative}
+.tl .card::before{content:"";position:absolute;left:-33px;top:28px;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+time{font-size:13px;color:var(--ac2)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+form{display:grid;gap:12px}label{font-size:13px;color:var(--mut)}
+input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:12px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.rv{opacity:0;transform:translateY(16px);transition:.6s}.rv.v{opacity:1;transform:none}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{min-height:auto;padding-top:30px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<header><div class="wrap nav">
+<a class="brand mono" href="#top">yugesh<b>.sql</b></a>
+<nav class="links" aria-label="Primary"><a href="#about">about</a><a href="#stack">stack</a><a href="#projects">projects</a><a href="#path">path</a><a href="#contact">contact</a></nav>
+<button class="btn" id="theme" aria-label="Toggle theme">◐</button>
+</div></header>
+<main>
+<section class="wrap hero" id="top">
+<div>
+<span class="tag">● open to backend &amp; database work</span>
+<h1>I build the part of the web <em>you never see.</em></h1>
+<p class="lede">I’m Yugesh Man Shrestha — an IT engineering student in Nepal who designs schemas, APIs and the quiet systems that keep apps honest. Backend and databases first; everything else is there to support them.</p>
+<div class="act"><a class="btn p" href="#projects">See my projects ↗</a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<div class="term" aria-label="Terminal intro"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mono">&nbsp;psql — yugesh</span></div>
+<pre class="mono" id="typed" aria-live="off"></pre></div>
+</section>
 
-  <header class="wrap hero">
-    <div>
-      <h1><span>Yugesh</span><span>Man</span><span>Shrestha</span></h1>
-      <p class="hero-bio">
-        I build the parts of an app you never see: <strong>APIs, databases and the logic between them.</strong>
-        IT engineering student at Nepal College of Information Technology, now learning cybersecurity and AI.
-      </p>
-    </div>
+<section class="wrap rv" id="about">
+<h2>About</h2><p class="sub">Practical, curious, and happiest when a tricky data flow finally clicks.</p>
+<div class="two">
+<div><p>I’m a BEIT student at Nepal College of Information Technology (Pokhara University). On team projects I usually own the backend and the database, while teammates shape the interface.</p>
+<p>I started with no terminal experience at all. Node.js, Express, PostgreSQL and Git were learned by building real things and debugging real errors, and that habit stuck.</p></div>
+<div class="term"><div class="bar mono">\d yugesh</div><pre class="mono"><span class="k">role</span>      backend / database dev
+<span class="k">studying</span>  BEIT @ NCIT, Pokhara Univ.
+<span class="k">based_in</span>  Nepal
+<span class="k">likes</span>      scalable, real-world systems
+<span class="k">domains</span>    supply chain, fintech, IoT, AI/ML</pre></div>
+</div>
+</section>
 
-    <!-- Navigation styled as the output of a port scan -->
-    <nav class="scan" aria-label="Page sections">
-      <p class="cmd step" style="--d:0.2s">scan yugeshmanshrestha.com.np</p>
-      <p class="dim step" style="--d:0.8s">checking 3 ports...</p>
-      <ul>
-        <li class="cols step" style="--d:1.3s"><span>port</span><span>state</span><span>service</span></li>
-        <li class="step" style="--d:1.6s"><a href="#projects"><span>443/tcp</span><span class="open">open</span><span>projects</span></a></li>
-        <li class="step" style="--d:1.9s"><a href="#skills"><span>5432/tcp</span><span class="open">open</span><span>skills</span></a></li>
-        <li class="step" style="--d:2.2s"><a href="#contact"><span>25/tcp</span><span class="open">open</span><span>contact</span></a></li>
-      </ul>
-      <p class="dim step" style="--d:2.7s">3 ports open. Pick one.</p>
-    </nav>
-  </header>
+<section class="wrap rv" id="stack">
+<h2>The stack</h2><p class="sub">Tools I reach for when data has to be correct, secure and reachable.</p>
+<div class="stack">
+<div class="card"><h3>Server</h3><div class="row"><span>Node.js / Express</span><span>daily driver</span></div><div class="row"><span>REST API design</span><span>daily driver</span></div><div class="row"><span>JWT authentication</span><span>shipped</span></div><div class="row"><span>OTP via SMS</span><span>shipped</span></div></div>
+<div class="card"><h3>Data</h3><div class="row"><span>PostgreSQL</span><span>daily driver</span></div><div class="row"><span>Schema &amp; ER design</span><span>shipped</span></div><div class="row"><span>Neon (cloud Postgres)</span><span>deployed</span></div><div class="row"><span>Python / Jupyter</span><span>coursework</span></div></div>
+<div class="card"><h3>Ship &amp; support</h3><div class="row"><span>Git / GitHub</span><span>daily driver</span></div><div class="row"><span>Vercel deployments</span><span>deployed</span></div><div class="row"><span>Leaflet maps &amp; GPS data</span><span>shipped</span></div><div class="row"><span>i18n (English / नेपाली)</span><span>shipped</span></div></div>
+</div>
+</section>
 
-  <main>
-    <section id="projects">
-      <div class="wrap section-grid">
-        <h2>Projects</h2>
-        <ul>
+<section class="wrap rv" id="projects">
+<h2>Projects</h2><p class="sub">Selected work where I owned the backend.</p>
+<div class="filters" role="group" aria-label="Filter projects"><button class="btn on" data-f="all">All</button><button class="btn" data-f="backend">Backend</button><button class="btn" data-f="data">Data</button></div>
+<div class="grid">
+<article class="card" data-c="backend"><span class="tag">minor project</span><h3>Farm-to-Market Consignment &amp; Driver Tracking</h3><p>Web-only system that tracks produce from farm to buyer. I built the PostgreSQL schema and API: JWT auth, QR consignments, live GPS journeys on a Leaflet map, delivery and shrinkage confirmation, an admin console, OTP registration and Nepali language support.</p><div class="chips"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Neon</span><span>Vercel</span></div></article>
+<article class="card" data-c="backend"><span class="tag">employer project</span><h3>ViteFlo</h3><p>A social app at viteflo.com built for my employer. The React and Vite frontend exists; I’m responsible for the backend that powers it.</p><div class="chips"><span>Backend</span><span>API</span><span>Database</span></div></article>
+<article class="card" data-c="data"><span class="tag">coursework</span><h3>DSAA Lab Notebooks</h3><p>Data science lab assignments in Jupyter, applying machine learning techniques and writing up the results as lab reports.</p><div class="chips"><span>Python</span><span>Jupyter</span><span>ML</span></div></article>
+</div>
+</section>
 
-          <li class="proj">
-            <div>
-              <h3>Farm-to-Market Consignment &amp; Driver Tracking System</h3>
-              <p>Tracks farm produce from the farm to the buyer. Drivers claim consignments, and buyers confirm delivery by scanning a QR code. I built the backend and the database; a teammate built the interface.</p>
-            </div>
-            <p class="proj-stack">Node.js, PostgreSQL on Neon, JWT login, deployed on Vercel</p>
-            <div class="proj-meta">
-              <span class="status">Live</span>
-              <!-- Replace the link below with this project's own repository -->
-              <a class="link" href="https://github.com/DragonSlayer-123">View code</a>
-            </div>
-          </li>
+<section class="wrap rv" id="path">
+<h2>Path so far</h2><p class="sub">Each chapter added another layer to the system.</p>
+<div class="tl">
+<div class="card"><time>BEIT · ongoing</time><h3>IT Engineering at NCIT</h3><p>Pokhara University program covering software, databases and project-based coursework.</p></div>
+<div class="card"><time>Semester project</time><h3>Backend &amp; DB lead, FCDTS</h3><p>Four Scrum sprints, a five-table schema at the start, then tracking, admin and buyer flows, plus a defended final report.</p></div>
+<div class="card"><time>Now</time><h3>Backend developer, ViteFlo</h3><p>Turning an existing frontend into a working product with a real backend.</p></div>
+</div>
+</section>
 
-          <li class="proj">
-            <div>
-              <h3>Image compressor</h3>
-              <p>A desktop app that shrinks JPEG and WEBP images. It keeps retrying until the result is smaller than the original, then saves it to your Downloads folder.</p>
-            </div>
-            <p class="proj-stack">Python, tkinter, Pillow</p>
-            <div class="proj-meta">
-              <span class="status">Finished</span>
-              <!-- Replace the link below with this project's own repository -->
-              <a class="link" href="https://github.com/DragonSlayer-123">View code</a>
-            </div>
-          </li>
-
-          <li class="proj">
-            <div>
-              <h3>Port scanner</h3>
-              <p>Checks which TCP ports are open on a host. My first project in the security track.</p>
-            </div>
-            <p class="proj-stack">Python</p>
-            <div class="proj-meta">
-              <span class="status building">In progress</span>
-              <!-- Replace the link below with this project's own repository -->
-              <a class="link" href="https://github.com/DragonSlayer-123">View code</a>
-            </div>
-          </li>
-
-          <!--
-            To add a project, copy one <li class="proj"> block above and paste it here.
-            Change the title, description, stack and link.
-            Use <span class="status">Live</span> for shipped work and
-            <span class="status building">In progress</span> for work you are still doing.
-          -->
-
-        </ul>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap section-grid">
-        <h2>Skills</h2>
-        <div class="skills">
-          <div>
-            <h3>Backend</h3>
-            <ul>
-              <li>Node.js</li>
-              <li>REST APIs</li>
-              <li>JWT authentication</li>
-              <li>Deploying on Vercel</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Databases</h3>
-            <ul>
-              <li>PostgreSQL</li>
-              <li>Neon</li>
-              <li>Schema design, indexes and foreign keys</li>
-              <li>Locking for concurrent updates</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Tools</h3>
-            <ul>
-              <li>Python</li>
-              <li>Git and GitHub</li>
-              <li>Linux, including Kali</li>
-              <li>tkinter and Pillow</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Learning now</h3>
-            <ul>
-              <li>Cybersecurity</li>
-              <li>Machine learning</li>
-              <li>RAG systems</li>
-              <li>MCP servers</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact">
-      <div class="wrap section-grid">
-        <h2>Contact</h2>
-        <div>
-          <p class="contact-line">My code, and what I'm building next, lives on GitHub.</p>
-          <a class="contact-link" href="https://github.com/DragonSlayer-123">github.com/DragonSlayer-123</a>
-          <!-- To add your email, put a line here: <p class="contact-line">Email: you@example.com</p> -->
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <p>&copy; 2026 Yugesh Man Shrestha. Nepal. Written in plain HTML and CSS.</p>
-    </div>
-  </footer>
-
+<section class="wrap rv" id="contact">
+<h2>Let’s connect</h2><p class="sub">Have a data problem or an API to build? Tell me about it.</p>
+<div class="two">
+<div class="term"><div class="bar mono">contacts</div><pre class="mono"><span class="k">email</span>   your-email@example.com
+<span class="k">github</span>  github.com/your-username
+<span class="k">linkedin</span> linkedin.com/in/your-name</pre></div>
+<form id="f"><div><label for="n">Name</label><input id="n" required autocomplete="name"></div><div><label for="e">Email</label><input id="e" type="email" required autocomplete="email"></div><div><label for="m">Message</label><textarea id="m" rows="4" required></textarea></div><button class="btn p" type="submit">Send message ↗</button><p id="ok" class="mono" style="color:var(--ac);margin:0" role="status"></p></form>
+</div>
+</section>
+</main>
+<footer><div class="wrap">© 2026 Yugesh Man Shrestha · built with curiosity in Nepal</div></footer>
+<script>
+const lines=[["<span class='c'>yugesh=#</span> ","<span class='k'>SELECT</span> name, role, location"],["            ","<span class='k'>FROM</span> developers <span class='k'>WHERE</span> id = <span class='s'>'yugesh'</span>;"],["",""],["<span class='c'> name  | role                  | location</span>",""],["<span class='c'>-------+-----------------------+---------</span>",""],[" Yugesh| backend &amp; database dev | Nepal",""],["",""],["<span class='c'>yugesh=#</span> <span class='cur'></span>",""]];
+const el=document.getElementById('typed');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.innerHTML=lines.map(l=>l[0]+l[1]).join("\n")}
+else{let i=0;(function t(){if(i>=lines.length)return;i++;el.innerHTML=lines.slice(0,i).map(l=>l[0]+l[1]).join("\n");setTimeout(t,450)})()}
+const root=document.documentElement;
+try{const s=localStorage.getItem('theme');if(s)root.dataset.theme=s}catch(e){}
+document.getElementById('theme').onclick=()=>{const n=root.dataset.theme==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('theme',n)}catch(e){}};
+document.querySelectorAll('.filters .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters .btn').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-c]').forEach(c=>{c.style.display=(b.dataset.f==='all'||c.dataset.c===b.dataset.f)?'':'none'})});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='> message queued. (demo form: connect it to your backend)';e.target.reset()};
+</script>
 </body>
 </html>
