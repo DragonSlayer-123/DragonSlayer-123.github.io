@@ -53,12 +53,18 @@ input:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-size:14px}
 @media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero{min-height:auto;padding-top:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.in{display:flex;gap:8px;padding:0 18px 16px;align-items:center;font-size:14px}.in span{color:var(--mut)}#cmd{background:transparent;border:0;padding:4px 0;color:var(--tx);font:inherit;outline:none}#cmd:focus{outline:none}
+#out{padding-top:0;margin-top:-8px}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.tb .btn{font-family:ui-monospace,Menlo,Consolas,monospace}.tb .btn.on{border-color:var(--ac);color:var(--ac)}
+.rel{color:var(--mut);font-size:14px;margin:12px 0 0}.rel b{color:var(--ac2);font-weight:600}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);max-width:640px;width:calc(100% - 32px);max-height:85vh;padding:26px;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:18px 0 6px;color:var(--ac)}dialog p,dialog li{color:var(--mut)}dialog ul{padding-left:20px;margin:0}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
 <a class="brand mono" href="#top">yugesh<b>.sql</b></a>
-<nav class="links" aria-label="Primary"><a href="#about">about</a><a href="#stack">stack</a><a href="#projects">projects</a><a href="#path">path</a><a href="#contact">contact</a></nav>
+<nav class="links" aria-label="Primary"><a href="#about">about</a><a href="#stack">stack</a><a href="#projects">projects</a><a href="#schema">schema</a><a href="#path">path</a><a href="#contact">contact</a></nav>
 <button class="btn" id="theme" aria-label="Toggle theme">◐</button>
 </div></header>
 <main>
@@ -70,7 +76,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 <div class="act"><a class="btn p" href="#projects">See my projects ↗</a><a class="btn" href="#contact">Get in touch</a></div>
 </div>
 <div class="term" aria-label="Terminal intro"><div class="bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="mono">&nbsp;psql — yugesh</span></div>
-<pre class="mono" id="typed" aria-live="off"></pre></div>
+<pre class="mono" id="typed" aria-live="off"></pre><pre class="mono" id="out" aria-live="polite"></pre><label class="in mono" for="cmd"><span>yugesh=#</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="try: help"></label></div>
 </section>
 
 <section class="wrap rv" id="about">
@@ -99,10 +105,16 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 <h2>Projects</h2><p class="sub">Selected work where I owned the backend.</p>
 <div class="filters" role="group" aria-label="Filter projects"><button class="btn on" data-f="all">All</button><button class="btn" data-f="backend">Backend</button><button class="btn" data-f="data">Data</button></div>
 <div class="grid">
-<article class="card" data-c="backend"><span class="tag">minor project</span><h3>Farm-to-Market Consignment &amp; Driver Tracking</h3><p>Web-only system that tracks produce from farm to buyer. I built the PostgreSQL schema and API: JWT auth, QR consignments, live GPS journeys on a Leaflet map, delivery and shrinkage confirmation, an admin console, OTP registration and Nepali language support.</p><div class="chips"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Neon</span><span>Vercel</span></div></article>
+<article class="card" data-c="backend"><span class="tag">minor project</span><h3>Farm-to-Market Consignment &amp; Driver Tracking</h3><p>Web-only system that tracks produce from farm to buyer. I built the PostgreSQL schema and API: JWT auth, QR consignments, live GPS journeys on a Leaflet map, delivery and shrinkage confirmation, an admin console, OTP registration and Nepali language support.</p><div class="chips"><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>Neon</span><span>Vercel</span></div><p style="margin:14px 0 0"><button class="btn" data-case="1">Read case study →</button></p></article>
 <article class="card" data-c="backend"><span class="tag">employer project</span><h3>ViteFlo</h3><p>A social app at viteflo.com built for my employer. The React and Vite frontend exists; I’m responsible for the backend that powers it.</p><div class="chips"><span>Backend</span><span>API</span><span>Database</span></div></article>
 <article class="card" data-c="data"><span class="tag">coursework</span><h3>DSAA Lab Notebooks</h3><p>Data science lab assignments in Jupyter, applying machine learning techniques and writing up the results as lab reports.</p><div class="chips"><span>Python</span><span>Jupyter</span><span>ML</span></div></article>
 </div>
+</section>
+
+<section class="wrap rv" id="schema">
+<h2>Schema explorer</h2><p class="sub">Click a table to see its columns and how it connects. Illustrative model of the FCDTS database.</p>
+<div class="tb" id="tb" role="group" aria-label="Tables"></div>
+<div class="term"><div class="bar mono" id="dt">select a table</div><pre class="mono" id="dc"></pre></div><p class="rel mono" id="dr"></p>
 </section>
 
 <section class="wrap rv" id="path">
@@ -124,9 +136,15 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 </div>
 </section>
 </main>
+<dialog id="cs" aria-label="FCDTS case study"><button class="btn" id="x" style="float:right">Close ✕</button>
+<span class="tag">case study</span><h2 style="margin-top:12px">Farm-to-Market Consignment &amp; Driver Tracking</h2>
+<h3>The problem</h3><p>Farmers needed to follow produce on its way to buyers, and drivers had to report from the road without installing an app. The system had to be web-only and work on a phone.</p>
+<h3>What I built</h3><ul><li>PostgreSQL schema, health-check API and JWT authentication</li><li>Consignments with QR codes, GPS telemetry and journey endpoints</li><li>Live Leaflet tracking map, offline caching and Nepali language support</li><li>Status flow: pending → ongoing → completed → delivered, with buyer confirmation of shrinkage</li><li>Admin console for flagging and user verification, OTP phone verification via Sparrow SMS, licence-plate validation</li></ul>
+<h3>Hard bugs I fixed</h3><ul><li>Driver journeys disappearing on refresh, so state now persists</li><li>Tracking map re-centering on every GPS ping</li><li>A nested .git folder silently blocking commits to the deployed repo</li><li>OTP being demanded at every login instead of only at registration</li></ul>
+<h3>Outcome</h3><p>Four two-week Scrum sprints, deployed on Vercel with Neon Postgres and tested on a real phone outside my home network. I started with no terminal experience and learned Node.js, Express, PostgreSQL and Git along the way.</p></dialog>
 <footer><div class="wrap">© 2026 Yugesh Man Shrestha · built with curiosity in Nepal</div></footer>
 <script>
-const lines=[["<span class='c'>yugesh=#</span> ","<span class='k'>SELECT</span> name, role, location"],["            ","<span class='k'>FROM</span> developers <span class='k'>WHERE</span> id = <span class='s'>'yugesh'</span>;"],["",""],["<span class='c'> name  | role                  | location</span>",""],["<span class='c'>-------+-----------------------+---------</span>",""],[" Yugesh| backend &amp; database dev | Nepal",""],["",""],["<span class='c'>yugesh=#</span> <span class='cur'></span>",""]];
+const lines=[["<span class='c'>yugesh=#</span> ","<span class='k'>SELECT</span> name, role, location"],["            ","<span class='k'>FROM</span> developers <span class='k'>WHERE</span> id = <span class='s'>'yugesh'</span>;"],["",""],["<span class='c'> name  | role                  | location</span>",""],["<span class='c'>-------+-----------------------+---------</span>",""],[" Yugesh| backend &amp; database dev | Nepal",""],["",""],["<span class='c'>type</span> <span class='s'>help</span> <span class='c'>below, or press / to focus</span>",""]];
 const el=document.getElementById('typed');
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.innerHTML=lines.map(l=>l[0]+l[1]).join("\n")}
 else{let i=0;(function t(){if(i>=lines.length)return;i++;el.innerHTML=lines.slice(0,i).map(l=>l[0]+l[1]).join("\n");setTimeout(t,450)})()}
@@ -136,6 +154,29 @@ document.getElementById('theme').onclick=()=>{const n=root.dataset.theme==='dark
 document.querySelectorAll('.filters .btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filters .btn').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('[data-c]').forEach(c=>{c.style.display=(b.dataset.f==='all'||c.dataset.c===b.dataset.f)?'':'none'})});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');io.unobserve(e.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+const T={users:['id PK','name','phone','role','verified'],consignments:['id PK','farmer_id → users.id','buyer_id → users.id','produce','quantity','destination_lat/lng','status','qr_code'],journeys:['id PK','consignment_id → consignments.id','driver_id → users.id','start_lat/lng','status','started_at','ended_at'],gps_pings:['id PK','journey_id → journeys.id','lat','lng','recorded_at'],deliveries:['id PK','consignment_id → consignments.id','confirmed_by → users.id','received_qty','shrinkage','confirmed_at']};
+const refs=n=>T[n].filter(c=>c.includes('→')).map(c=>c.split('→ ')[1].split('.')[0]);
+const by=n=>Object.keys(T).filter(k=>refs(k).includes(n));
+const tb=document.getElementById('tb');
+function pick(n){tb.querySelectorAll('.btn').forEach(b=>b.classList.toggle('on',b.textContent===n));document.getElementById('dt').textContent='\\d '+n;document.getElementById('dc').textContent=T[n].join('\n');const a=[...new Set(refs(n))],b=by(n);document.getElementById('dr').innerHTML='references: <b>'+(a.join(', ')||'none')+'</b> · referenced by: <b>'+(b.join(', ')||'none')+'</b>'}
+Object.keys(T).forEach(n=>{const b=document.createElement('button');b.className='btn';b.textContent=n;b.onclick=()=>pick(n);tb.append(b)});pick('consignments');
+const cs=document.getElementById('cs');document.querySelector('[data-case]').onclick=()=>cs.showModal();document.getElementById('x').onclick=()=>cs.close();cs.onclick=e=>{if(e.target===cs)cs.close()};
+const cmd=document.getElementById('cmd'),out=document.getElementById('out');
+const PR=['fcdts  | Farm-to-Market Consignment & Driver Tracking','viteflo| ViteFlo backend (employer project)','dsaa   | DSAA lab notebooks (Jupyter, ML)'],SK=['Node.js / Express','PostgreSQL','JWT auth','REST APIs','Git / GitHub','Neon + Vercel'];
+function run(v){const l=v.trim().replace(/;$/,'').toLowerCase();let o;
+if(l==='help')o='\\dt  list tables\n\\d <table>  describe a table\nSELECT * FROM projects;\nSELECT * FROM skills;\nabout · contact · clear';
+else if(l==='\\dt')o=Object.keys(T).join('\n');
+else if(l.startsWith('\\d ')){const n=l.slice(3).trim();o=T[n]?T[n].join('\n'):'no relation named "'+n+'"'}
+else if(l==='select * from projects')o=PR.join('\n');
+else if(l==='select * from skills')o=SK.join('\n');
+else if(l==='about')o='Yugesh Man Shrestha — BEIT student at NCIT, backend & database developer from Nepal.';
+else if(l==='contact')o='see the contact section below ↓';
+else if(l==='clear'){out.textContent='';return}
+else if(!l)return;
+else o='ERROR: unknown command "'+v.trim()+'". Try help';
+out.append(document.createTextNode('yugesh=# '+v+'\n'+o+'\n\n'))}
+cmd.addEventListener('keydown',e=>{if(e.key==='Enter'){run(cmd.value);cmd.value=''}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();cmd.focus();cmd.scrollIntoView({block:'center'})}});
 document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='> message queued. (demo form: connect it to your backend)';e.target.reset()};
 </script>
 </body>
