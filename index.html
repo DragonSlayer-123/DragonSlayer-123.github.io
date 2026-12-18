@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yugesh Man Shrestha — Backend &amp; Database Developer</title>
 <meta name="claude:search" content="Personal portfolio of Yugesh Man Shrestha, a backend and database developer and IT engineering student from Nepal. Browse projects, a stack overview, a timeline and a contact form. Styled like a terminal and database console with a dark and light theme.">
+<meta property="og:title" content="Yugesh Man Shrestha — Backend & Database Developer"><meta property="og:description" content="Schemas, APIs and the systems behind the web. Explore projects, an interactive SQL terminal and an API playground."><meta property="og:type" content="website">
 <meta name="description" content="Portfolio of Yugesh Man Shrestha — backend and database developer from Nepal.">
 <style>
 :root{--bg:#0d1110;--panel:#141a18;--line:#243029;--tx:#e6efe9;--mut:#8fa399;--ac:#4ade80;--ac2:#f5b84b;--r:14px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -59,13 +60,20 @@ footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mut);font-siz
 .rel{color:var(--mut);font-size:14px;margin:12px 0 0}.rel b{color:var(--ac2);font-weight:600}
 dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:var(--r);max-width:640px;width:calc(100% - 32px);max-height:85vh;padding:26px;overflow:auto}dialog::backdrop{background:rgba(0,0,0,.6)}
 dialog h3{margin:18px 0 6px;color:var(--ac)}dialog p,dialog li{color:var(--mut)}dialog ul{padding-left:20px;margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:50;background:var(--ac);color:#06210f;padding:8px 12px;border-radius:8px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+summary{cursor:pointer;font-weight:600}details p{margin:10px 0 0}
+#pq{margin:0}#pl .btn{text-align:left;border-radius:10px}
+.nd{fill:var(--panel);stroke:var(--line)}.ln{fill:none;stroke:var(--ac);stroke-width:1.5}.tx{fill:var(--tx);font:13px ui-monospace,Menlo,Consolas,monospace}.tx.c{fill:var(--mut);font-size:12px}
+@media print{:root,:root[data-theme="light"]{--bg:#fff;--panel:#fff;--line:#ccc;--tx:#000;--mut:#333;--ac:#000;--ac2:#000}header,.filters,.tb,form,dialog,.in,.act{display:none!important}.rv{opacity:1;transform:none}section{padding:22px 0;break-inside:avoid}}
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 <header><div class="wrap nav">
 <a class="brand mono" href="#top">yugesh<b>.sql</b></a>
-<nav class="links" aria-label="Primary"><a href="#about">about</a><a href="#stack">stack</a><a href="#projects">projects</a><a href="#schema">schema</a><a href="#path">path</a><a href="#contact">contact</a></nav>
-<button class="btn" id="theme" aria-label="Toggle theme">◐</button>
+<nav class="links" aria-label="Primary"><a href="#about">about</a><a href="#stack">stack</a><a href="#projects">projects</a><a href="#schema">schema</a><a href="#api">api</a><a href="#path">path</a><a href="#contact">contact</a></nav>
+<button class="btn" id="k" aria-label="Open command palette (Ctrl+K)">⌕</button><button class="btn" id="lang" aria-label="Switch language">नेपाली</button><button class="btn" id="theme" aria-label="Toggle theme">◐</button>
 </div></header>
 <main>
 <section class="wrap hero" id="top">
@@ -117,6 +125,20 @@ dialog h3{margin:18px 0 6px;color:var(--ac)}dialog p,dialog li{color:var(--mut)}
 <div class="term"><div class="bar mono" id="dt">select a table</div><pre class="mono" id="dc"></pre></div><p class="rel mono" id="dr"></p>
 </section>
 
+<section class="wrap rv" id="api"><h2>API playground</h2><p class="sub">Pick an endpoint to see a sample response. Mock data; paths are illustrative.</p>
+<div class="tb" id="ab" role="group" aria-label="Endpoints"></div>
+<div class="term"><div class="bar mono">response</div><pre class="mono" id="ao" aria-live="polite"></pre></div></section>
+
+<section class="wrap rv" id="arch"><h2>Architecture</h2><p class="sub">How the pieces of FCDTS fit together.</p>
+<div class="term" style="padding:12px"><svg viewBox="0 0 760 230" width="100%" role="img" aria-label="Driver and user browsers talk to an Express API on Vercel, which stores data in Neon Postgres and sends OTP codes through Sparrow SMS"><g class="ln"><path d="M170 45H235V115H300"/><path d="M170 185H235V115"/><path d="M470 115H535V45H600"/><path d="M470 115H535V185H600"/></g><g class="nd"><rect x="20" y="20" width="150" height="50" rx="10"/><rect x="20" y="160" width="150" height="50" rx="10"/><rect x="300" y="85" width="170" height="60" rx="10"/><rect x="600" y="20" width="140" height="50" rx="10"/><rect x="600" y="160" width="140" height="50" rx="10"/></g><g class="tx"><text x="38" y="50">Driver (web)</text><text x="38" y="190">Farmer · Buyer</text><text x="340" y="112">Express API</text><text x="340" y="130">JWT · OTP</text><text x="618" y="50">Neon Postgres</text><text x="618" y="190">Sparrow SMS</text></g><g class="tx c"><text x="20" y="92">GPS pings</text><text x="300" y="170">deployed on Vercel</text><text x="540" y="30">SQL</text><text x="540" y="205">OTP</text></g></svg></div></section>
+
+<section class="wrap rv" id="notes"><h2>Notes</h2><p class="sub">Bugs that taught me something.</p>
+<div style="display:grid;gap:12px">
+<details class="card"><summary>The commit that never reached Vercel</summary><p>A nested .git folder inside Backend silently blocked commits from the top-level repo Vercel was connected to. Lesson: when a deploy doesn’t change, check which repository you are actually committing to.</p></details>
+<details class="card"><summary>OTP on every login</summary><p>Verified users kept being asked for an OTP at login. Lesson: phone verification is a one-time registration step, so keep it separate from the login flow.</p></details>
+<details class="card"><summary>The map that wouldn’t sit still</summary><p>The tracking map re-centered on every GPS ping, which made it hard to watch. Lesson: move the marker on every ping, but only fit the view once.</p></details>
+</div></section>
+
 <section class="wrap rv" id="path">
 <h2>Path so far</h2><p class="sub">Each chapter added another layer to the system.</p>
 <div class="tl">
@@ -142,6 +164,7 @@ dialog h3{margin:18px 0 6px;color:var(--ac)}dialog p,dialog li{color:var(--mut)}
 <h3>What I built</h3><ul><li>PostgreSQL schema, health-check API and JWT authentication</li><li>Consignments with QR codes, GPS telemetry and journey endpoints</li><li>Live Leaflet tracking map, offline caching and Nepali language support</li><li>Status flow: pending → ongoing → completed → delivered, with buyer confirmation of shrinkage</li><li>Admin console for flagging and user verification, OTP phone verification via Sparrow SMS, licence-plate validation</li></ul>
 <h3>Hard bugs I fixed</h3><ul><li>Driver journeys disappearing on refresh, so state now persists</li><li>Tracking map re-centering on every GPS ping</li><li>A nested .git folder silently blocking commits to the deployed repo</li><li>OTP being demanded at every login instead of only at registration</li></ul>
 <h3>Outcome</h3><p>Four two-week Scrum sprints, deployed on Vercel with Neon Postgres and tested on a real phone outside my home network. I started with no terminal experience and learned Node.js, Express, PostgreSQL and Git along the way.</p></dialog>
+<dialog id="pal" aria-label="Command palette"><input id="pq" placeholder="Type a command…" aria-label="Search commands" autocomplete="off"><div id="pl" style="display:grid;gap:6px;margin-top:12px"></div></dialog>
 <footer><div class="wrap">© 2026 Yugesh Man Shrestha · built with curiosity in Nepal</div></footer>
 <script>
 const lines=[["<span class='c'>yugesh=#</span> ","<span class='k'>SELECT</span> name, role, location"],["            ","<span class='k'>FROM</span> developers <span class='k'>WHERE</span> id = <span class='s'>'yugesh'</span>;"],["",""],["<span class='c'> name  | role                  | location</span>",""],["<span class='c'>-------+-----------------------+---------</span>",""],[" Yugesh| backend &amp; database dev | Nepal",""],["",""],["<span class='c'>type</span> <span class='s'>help</span> <span class='c'>below, or press / to focus</span>",""]];
@@ -177,6 +200,22 @@ else o='ERROR: unknown command "'+v.trim()+'". Try help';
 out.append(document.createTextNode('yugesh=# '+v+'\n'+o+'\n\n'))}
 cmd.addEventListener('keydown',e=>{if(e.key==='Enter'){run(cmd.value);cmd.value=''}});
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();cmd.focus();cmd.scrollIntoView({block:'center'})}});
+const API=[['POST /api/auth/login',200,{token:'eyJhbGciOi…',user:{id:12,role:'driver',verified:true}}],['POST /api/consignments',201,{id:48,status:'pending',qr_code:'data:image/png;base64,…'}],['POST /api/journeys/48/ping',200,{ok:true,lat:27.7172,lng:85.324}],['GET /api/journeys/48',200,{status:'ongoing',driver_id:12,last_ping:{lat:27.7172,lng:85.324}}],['POST /api/deliveries',201,{consignment_id:48,status:'delivered',shrinkage:'2.5%'}]];
+const ab=document.getElementById('ab'),ao=document.getElementById('ao');
+API.forEach(([n,s,b])=>{const x=document.createElement('button');x.className='btn';x.textContent=n;x.onclick=()=>{ab.querySelectorAll('.btn').forEach(y=>y.classList.toggle('on',y===x));ao.textContent=n+'\n…';setTimeout(()=>{ao.textContent=n+'\n\nHTTP '+s+'\n'+JSON.stringify(b,null,2)},350)};ab.append(x)});ab.firstChild.click();
+const pal=document.getElementById('pal'),pq=document.getElementById('pq'),pl=document.getElementById('pl');
+const go=id=>()=>document.getElementById(id).scrollIntoView();
+const CM=[['Go to About',go('about')],['Go to Stack',go('stack')],['Go to Projects',go('projects')],['Go to Schema explorer',go('schema')],['Go to API playground',go('api')],['Go to Architecture',go('arch')],['Go to Notes',go('notes')],['Go to Contact',go('contact')],['Open FCDTS case study',()=>cs.showModal()],['Focus SQL terminal',()=>{cmd.focus();cmd.scrollIntoView({block:'center'})}],['Toggle theme',()=>document.getElementById('theme').click()],['Switch language',()=>document.getElementById('lang').click()],['Print / save as PDF',()=>print()]];
+function draw(){const q=pq.value.toLowerCase();pl.textContent='';CM.filter(c=>c[0].toLowerCase().includes(q)).forEach(c=>{const b=document.createElement('button');b.className='btn';b.textContent=c[0];b.onclick=()=>{pal.close();c[1]()};pl.append(b)})}
+function openPal(){pq.value='';draw();pal.showModal();pq.focus()}
+pq.oninput=draw;pq.onkeydown=e=>{if(e.key==='Enter'&&pl.firstChild)pl.firstChild.click()};
+document.getElementById('k').onclick=openPal;pal.onclick=e=>{if(e.target===pal)pal.close()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}});
+const L=[['.links a[href="#about"]','परिचय'],['.links a[href="#stack"]','प्रविधि'],['.links a[href="#projects"]','परियोजना'],['.links a[href="#schema"]','स्किमा'],['.links a[href="#api"]','API'],['.links a[href="#path"]','यात्रा'],['.links a[href="#contact"]','सम्पर्क'],['#top h1','म वेबको त्यो भाग बनाउँछु <em>जुन तपाईंले देख्नुहुन्न।</em>'],['#top .lede','म युगेश मान श्रेष्ठ — नेपालमा सूचना प्रविधि ईन्जिनियरिङ पढ्दै गरेको विद्यार्थी। म स्किमा, API र एपहरूलाई भरपर्दो बनाउने प्रणालीहरू डिजाइन गर्छु। ब्याकएन्ड र डाटाबेस मेरो पहिलो प्राथमिकता हो।'],['#top .act a:first-child','मेरा परियोजनाहरू हेर्नुहोस् ↗'],['#top .act a:last-child','सम्पर्क गर्नुहोस्'],['#about h2','परिचय'],['#about .sub','व्यावहारिक, जिज्ञासु, र जटिल डाटा प्रवाह मिल्दा सबैभन्दा खुसी।'],['#stack h2','प्रविधि'],['#stack .sub','डाटा सही, सुरक्षित र पहुँचयोग्य बनाउन म प्रयोग गर्ने औजारहरू।'],['#projects h2','परियोजनाहरू'],['#projects .sub','ब्याकएन्ड मैले सम्हालेका छानिएका कामहरू।'],['#schema h2','स्किमा एक्सप्लोरर'],['#schema .sub','तालिकामा क्लिक गरेर स्तम्भ र सम्बन्धहरू हेर्नुहोस्।'],['#api h2','API प्लेग्राउन्ड'],['#api .sub','एउटा endpoint छानेर नमुना प्रतिक्रिया हेर्नुहोस् (नमुना डाटा)।'],['#arch h2','वास्तुकला'],['#arch .sub','FCDTS का भागहरू कसरी जोडिन्छन्।'],['#notes h2','नोटहरू'],['#notes .sub','मलाई केही सिकाएका समस्याहरू।'],['#path h2','यात्रा अहिलेसम्म'],['#path .sub','हरेक चरणले प्रणालीमा नयाँ तह थप्यो।'],['#contact h2','जोडिऔं'],['#contact .sub','डाटा समस्या वा API बनाउनुपर्ने छ? मलाई बताउनुहोस्।']];
+let ne=false;const orig=new Map();
+function setLang(n){ne=n;L.forEach(([s,t])=>{const e=document.querySelector(s);if(!e)return;if(!orig.has(e))orig.set(e,e.innerHTML);e.innerHTML=n?t:orig.get(e)});root.lang=n?'ne':'en';document.getElementById('lang').textContent=n?'English':'नेपाली';try{localStorage.setItem('lang',n?'ne':'en')}catch(x){}}
+document.getElementById('lang').onclick=()=>setLang(!ne);
+try{if(localStorage.getItem('lang')==='ne')setLang(true)}catch(e){}
 document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').textContent='> message queued. (demo form: connect it to your backend)';e.target.reset()};
 </script>
 </body>
